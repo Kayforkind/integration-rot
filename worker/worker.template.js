@@ -54,8 +54,17 @@ async function handle(req) {
 
   if (path === "/Integrationrot" || path === "/Integrationrot/") {
     return new Response(HTML, {
-      headers: { "content-type": "text/html; charset=utf-8" },
+      headers: {
+        "content-type": "text/html; charset=utf-8",
+        "cache-control": "public, max-age=300, no-transform",
+        "x-content-type-options": "nosniff",
+        "referrer-policy": "strict-origin-when-cross-origin",
+      },
     });
+  }
+
+  if (path.toLowerCase() === "/integrationrot" || path.toLowerCase() === "/integrationrot/" || path.toLowerCase() === "/integration-rot" || path.toLowerCase() === "/integration-rot/") {
+    return Response.redirect(url.origin + "/Integrationrot", 301);
   }
 
   return new Response("not found", { status: 404 });

@@ -20,19 +20,27 @@
     --vio: #a78bfa;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { overflow-x: clip; }
   body {
     background: var(--bg); color: var(--txt);
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
     line-height: 1.6; -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
   }
   a { color: var(--acc2); text-decoration: none; }
   a:hover { text-decoration: underline; }
-  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
 
   /* nav */
   nav { border-bottom: 1px solid var(--line); position: sticky; top: 0;
         background: rgba(11,14,20,.92); backdrop-filter: blur(8px); z-index: 10; }
-  nav .wrap { display: flex; align-items: center; gap: 28px; height: 60px; }
+  nav .wrap { display: flex; align-items: center; gap: 18px; height: 60px; }
+  .home-back {
+    font-size: 12.5px; font-weight: 600; color: var(--mut);
+    border: 1px solid var(--line); border-radius: 999px;
+    padding: 4px 10px; background: var(--bg2); white-space: nowrap;
+  }
+  .home-back:hover { color: var(--txt); border-color: var(--acc2); text-decoration: none; }
   .logo { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--txt); }
   .logo svg { display: block; }
   nav .links { display: flex; gap: 22px; margin-left: auto; font-size: 14px; }
@@ -66,17 +74,18 @@
   /* terminal */
   .term {
     background: #0a0d13; border: 1px solid var(--line); border-radius: 12px;
-    margin: 52px auto 0; max-width: 860px; text-align: left; overflow: hidden;
+    margin: 48px auto 0; max-width: 1020px; text-align: left; overflow: hidden;
     box-shadow: 0 24px 70px rgba(0,0,0,.5);
   }
-  .term .bar { display: flex; align-items: center; gap: 8px; padding: 12px 16px;
+  .term .bar { display: flex; align-items: center; gap: 8px; padding: 11px 16px;
                background: var(--bg3); border-bottom: 1px solid var(--line); }
   .dot { width: 11px; height: 11px; border-radius: 50%; }
   .term .bar .title { margin-left: 8px; font-size: 12.5px; color: var(--mut);
                       font-family: ui-monospace, monospace; }
   .term pre {
-    padding: 20px 22px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 13.5px; line-height: 1.65; overflow-x: auto; white-space: pre;
+    padding: 18px 20px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: clamp(11px, 0.96vw, 12.4px); line-height: 1.62;
+    overflow-x: auto; white-space: pre; max-width: 100%;
   }
   .c-prompt { color: var(--acc); } .c-dim { color: var(--mut); }
   .c-crit { color: var(--crit); font-weight: 700; } .c-med { color: var(--warn); font-weight: 700; }
@@ -92,7 +101,13 @@
   .card { background: var(--bg2); border: 1px solid var(--line); border-radius: 12px; padding: 26px; }
   .card h3 { font-size: 17px; margin-bottom: 8px; }
   .card p { color: var(--mut); font-size: 14.5px; }
-  .card .icon { font-size: 26px; margin-bottom: 12px; display: block; }
+  .card .icon {
+    width: 34px; height: 34px; border-radius: 9px; margin-bottom: 14px;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: rgba(34,211,238,.08); border: 1px solid rgba(34,211,238,.25);
+    color: var(--acc2);
+  }
+  .card .icon svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
   /* stages */
   .stage { margin-bottom: 56px; }
@@ -111,8 +126,8 @@
   .feats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
 
   /* coverage table */
-  .cov { width: 100%; border-collapse: collapse; font-size: 14px; background: var(--bg2);
-         border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .cov-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid var(--line); background: var(--bg2); }
+  .cov { width: 100%; min-width: 580px; border-collapse: collapse; font-size: 14px; }
   .cov th, .cov td { text-align: left; padding: 11px 16px; border-bottom: 1px solid var(--line); }
   .cov th { color: var(--mut); font-weight: 600; font-size: 12.5px; text-transform: uppercase;
             letter-spacing: .06em; }
@@ -144,9 +159,12 @@
   footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 
   @media (max-width: 760px) {
+    .wrap { padding: 0 16px; }
     .cards, .feats, .road { grid-template-columns: 1fr; }
     nav .links { display: none; }
-    .term pre { font-size: 12px; }
+    .home-back { display: none; }
+    .term pre { font-size: 11.2px; padding: 14px 14px; }
+    .arch svg { min-width: 520px; }
   }
 </style>
 </head>
@@ -154,6 +172,7 @@
 
 <nav>
   <div class="wrap">
+    <a class="home-back" href="https://navigatorslab.com/">← NavigatorsLab</a>
     <a class="logo" href="#" aria-label="integration-rot home">
       <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
         <rect x="1" y="1" width="24" height="24" rx="6" fill="#11151f" stroke="#4ade80" stroke-width="1.6"/>
@@ -211,19 +230,19 @@ Integration-rot report for demo/sample-app
       The blast radius hides across repos until a vendor flips the switch.</p>
     <div class="cards">
       <div class="card">
-        <span class="icon">🕵️</span>
+        <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>
         <h3>Deprecations hide in plain sight</h3>
         <p>Sunset notices live in changelogs nobody reads. The deprecated call sits in
           <code>billing/worker.py</code> for two years &mdash; until it starts returning 410s.</p>
       </div>
       <div class="card">
-        <span class="icon">🧩</span>
+        <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17v3h3l5.3-5.3a4 4 0 0 0 5.4-5.4l-2.2 2.2-2.2-2.2z"/></svg></span>
         <h3>Migrations are toil, not engineering</h3>
         <p>Each vendor migration is the same shape: find every call site, rewrite args,
           prove the new contract. It's mechanical work that eats senior-engineer weeks.</p>
       </div>
       <div class="card">
-        <span class="icon">🫥</span>
+        <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></span>
         <h3>Silent drift breaks you first</h3>
         <p>Vendors change fields and endpoints without a formal deprecation. Your
           integration keeps "working" while the data it returns quietly changes shape.</p>
@@ -370,15 +389,15 @@ Pull request opened: https://github.com/myorg/myrepo/pull/42</pre>
     <h2>What you get</h2>
     <p class="lede">A complete loop from detection to merged PR &mdash; not another dashboard that just tells you you're doomed.</p>
     <div class="feats">
-      <div class="card"><span class="icon">📚</span><h3>Curated deprecation DB</h3><p>17 curated deprecations across 13 vendors, each linked to its vendor source (Twitter's links a news report — no vendor announcement was published). Dates appear only where the vendor published them &mdash; entries without a published date say so. No invented sunsets.</p></div>
-      <div class="card"><span class="icon">🎯</span><h3>Risk-ranked findings</h3><p>Critical/high/medium/low by days-to-sunset and severity. Exit code 1 on serious findings &mdash; gate your CI.</p></div>
-      <div class="card"><span class="icon">🔧</span><h3>Migration drafters</h3><p>Real unified-diff patches for 8 migrations: Stripe, Twilio Verify, SendGrid v3, Plaid sync, Slack Socket Mode, GitHub auth headers, Salesforce versions, Mailchimp v3 (draft).</p></div>
-      <div class="card"><span class="icon">🧪</span><h3>Contract tests</h3><p>Every draft ships a pytest contract test asserting the new API's parameter contract. Proof, not vibes.</p></div>
-      <div class="card"><span class="icon">🔭</span><h3>Schema-drift detection</h3><p>Diff pinned OpenAPI snapshots against live vendor specs — or keep a timestamped drift history. Catches the changes nobody announced.</p></div>
-      <div class="card"><span class="icon">📬</span><h3>PR proposer</h3><p>Opens a GitHub PR from your already-pushed branch, carrying the risk report, diff and reviewer notes. Draft-PR mode included. (It doesn't run the contract test &mdash; <code>verify</code> does.)</p></div>
-      <div class="card"><span class="icon">🤖</span><h3>MCP server</h3><p><code>integration-rot mcp</code> exposes scan, check, draft-fix, DB lookup and the fixer catalog as Model Context Protocol tools over stdio — stdlib only, no <code>mcp</code> package. Point any MCP client at it.</p></div>
-      <div class="card"><span class="icon">🌐</span><h3>REST API</h3><p><code>integration-rot serve</code> serves a JSON API (stdlib <code>http.server</code>): <code>GET /health /deprecations /fixers</code>, <code>POST /scan /check /fix</code>. <code>/fix</code> drafts only — it never writes to disk.</p></div>
-      <div class="card"><span class="icon">🔁</span><h3>Agent loop</h3><p><code>integration-rot agent --path ./repo</code> runs scan → draft → sandbox-test → keep-or-revert on a temp copy of your repo. Your repo is never modified; you get a report with diffs to review. The planner is a deterministic risk-first policy — no LLM, no API key, works offline.</p></div>
+      <div class="card"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span><h3>Curated deprecation DB</h3><p>17 curated deprecations across 13 vendors, each linked to its vendor source (Twitter's links a news report — no vendor announcement was published). Dates appear only where the vendor published them &mdash; entries without a published date say so. No invented sunsets.</p></div>
+      <div class="card"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></span><h3>Risk-ranked findings</h3><p>Critical/high/medium/low by days-to-sunset and severity. Exit code 1 on serious findings &mdash; gate your CI.</p></div>
+      <div class="card"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/></svg></span><h3>Migration drafters</h3><p>Real unified-diff patches for 8 migrations: Stripe, Twilio Verify, SendGrid v3, Plaid sync, Slack Socket Mode, GitHub auth headers, Salesforce versions, Mailchimp v3 (draft).</p></div>
+      <div class="card"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 3h6"/><path d="M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6A2 2 0 0 0 19 18l-5-9V3"/></svg></span><h3>Contract tests</h3><p>Every draft ships a pytest contract test asserting the new API's parameter contract. Proof, not vibes.</p></div>
+      <div class="card"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></span><h3>Schema-drift detection</h3><p>Diff pinned OpenAPI snapshots against live vendor specs — or keep a timestamped drift history. Catches the changes nobody announced.</p></div>
+      <div class="card"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M6 9v12"/><path d="M18 15V9a3 3 0 0 0-3-3h-3"/></svg></span><h3>PR proposer</h3><p>Opens a GitHub PR from your already-pushed branch, carrying the risk report, diff and reviewer notes. Draft-PR mode included. (It doesn't run the contract test &mdash; <code>verify</code> does.)</p></div>
+      <div class="card"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h6v6H9z"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3"/></svg></span><h3>MCP server</h3><p><code>integration-rot mcp</code> exposes scan, check, draft-fix, DB lookup and the fixer catalog as Model Context Protocol tools over stdio — stdlib only, no <code>mcp</code> package. Point any MCP client at it.</p></div>
+      <div class="card"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18z"/></svg></span><h3>REST API</h3><p><code>integration-rot serve</code> serves a JSON API (stdlib <code>http.server</code>): <code>GET /health /deprecations /fixers</code>, <code>POST /scan /check /fix</code>. <code>/fix</code> drafts only — it never writes to disk.</p></div>
+      <div class="card"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M17 2l4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg></span><h3>Agent loop</h3><p><code>integration-rot agent --path ./repo</code> runs scan → draft → sandbox-test → keep-or-revert on a temp copy of your repo. Your repo is never modified; you get a report with diffs to review. The planner is a deterministic risk-first policy — no LLM, no API key, works offline.</p></div>
     </div>
   </div>
 </section>
@@ -387,6 +406,7 @@ Pull request opened: https://github.com/myorg/myrepo/pull/42</pre>
   <div class="wrap">
     <h2>Deprecation coverage</h2>
     <p class="lede">The knowledge base today &mdash; dates only where the vendor published them. Eight ship with auto-fixers; the rest are detection-ready.</p>
+    <div class="cov-wrap">
     <table class="cov">
       <thead><tr><th>Vendor</th><th>Entry</th><th>Title</th><th>Auto-fix</th></tr></thead>
       <tbody>
@@ -409,6 +429,7 @@ Pull request opened: https://github.com/myorg/myrepo/pull/42</pre>
         <tr><td>Salesforce</td><td class="id">salesforce-api-v21-v30</td><td>Platform API v21.0–v30.0 retirement</td><td><span class="pill fix">fixer</span></td></tr>
       </tbody>
     </table>
+    </div>
   </div>
 </section>
 
@@ -475,7 +496,7 @@ Pull request opened: https://github.com/myorg/myrepo/pull/42</pre>
 <section id="roadmap">
   <div class="wrap">
     <h2>Roadmap</h2>
-    <p class="lede">v0.4.3 is the working core — verified, not just drafted: Windows-safe UTF-8 I/O, auto-detected test functions on every entry point, complete vendor map, honest Reddit framing. Next: deeper fixes, team workflow, vendor partnerships.</p>
+    <p class="lede">v0.4.4 is the working core — verified, not just drafted: 131 passing pytest tests, Windows-safe UTF-8 I/O, auto-detected test functions on every entry point, complete vendor map, honest Reddit framing. Next: deeper fixes, team workflow, vendor partnerships.</p>
     <div class="road">
       <div class="card">
         <span class="ver">v0.4.4 — shipped ✓</span>
@@ -536,14 +557,14 @@ Pull request opened: https://github.com/myorg/myrepo/pull/42</pre>
     <p class="lede">The open-source CLI is yours today. We're building a hosted service that
     watches your repos continuously, opens PRs with proven migrations, and pages you
     before a deprecation becomes an incident. Join the waitlist — <span id="wl-count">…</span> developers already have.</p>
-    <form id="wl-form" style="display:flex;gap:10px;flex-wrap:wrap;max-width:640px;margin-top:18px;">
+    <form id="wl-form" style="display:flex;gap:10px;flex-wrap:wrap;max-width:640px;margin:18px auto 0;">
       <input id="wl-email" type="email" required placeholder="you@company.com"
              style="flex:2 1 240px;padding:12px 14px;border-radius:10px;border:1px solid #334155;background:#0b1220;color:#e2e8f0;font-size:15px;" />
       <input id="wl-usecase" type="text" placeholder="What stack are you on? (optional)"
              style="flex:2 1 240px;padding:12px 14px;border-radius:10px;border:1px solid #334155;background:#0b1220;color:#e2e8f0;font-size:15px;" />
       <button class="btn btn-primary" type="submit" style="border:none;cursor:pointer;">Join the waitlist</button>
     </form>
-    <p id="wl-msg" style="margin-top:12px;min-height:22px;color:#4ade80;"></p>
+    <p id="wl-msg" style="margin-top:12px;min-height:22px;color:#4ade80;text-align:center;"></p>
   </div>
 </section>
 <script>
@@ -589,8 +610,8 @@ Pull request opened: https://github.com/myorg/myrepo/pull/42</pre>
 
 <footer>
   <div class="wrap">
-    <span>Integration-rot Autopilot — MIT © Kayforkind</span>
-    <span><a href="https://github.com/Kayforkind/integration-rot">GitHub</a> · <a href="https://github.com/Kayforkind/integration-rot#roadmap">Roadmap</a> · <a href="https://github.com/Kayforkind/integration-rot#contributing">Contributing</a></span>
+    <span>Integration-rot Autopilot — MIT · Part of <a href="https://navigatorslab.com/">NavigatorsLab</a></span>
+    <span><a href="https://navigatorslab.com/">NavigatorsLab Home</a> · <a href="https://github.com/Kayforkind/integration-rot">GitHub</a> · <a href="https://github.com/Kayforkind/integration-rot#roadmap">Roadmap</a> · <a href="https://github.com/Kayforkind/integration-rot#contributing">Contributing</a></span>
   </div>
 </footer>
 
